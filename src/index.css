@@ -833,3 +833,156 @@ button {
   border-color: var(--color-border);
   color: var(--color-text);
 }
+
+.section-description {
+  @apply mt-1 text-sm;
+  color: var(--color-muted);
+}
+
+/* Calendário geral: seleção de um dia */
+
+.calendar-day {
+  @apply cursor-pointer;
+  border: 0;
+  background: transparent;
+  font: inherit;
+}
+
+.calendar-day.is-selected {
+  background: var(--color-primary);
+  color: white;
+  font-weight: 700;
+}
+
+.calendar-day.is-selected .calendar-day-indicator {
+  background: white;
+}
+
+.selected-day {
+  @apply mt-5 border-t pt-4;
+  border-color: var(--color-border);
+}
+
+.selected-day-header {
+  @apply mb-3 flex items-center justify-between gap-2;
+}
+
+.selected-day-header h3 {
+  @apply mt-1 text-sm font-semibold capitalize;
+  color: var(--color-text);
+}
+
+.selected-day-list {
+  @apply flex flex-col gap-2;
+}
+
+.selected-day-item {
+  @apply flex min-h-12 items-center gap-3 rounded-xl px-3 py-2;
+  background: var(--color-background);
+}
+
+.selected-day-icon {
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg;
+}
+
+.selected-day-item strong {
+  @apply text-sm font-medium;
+  color: var(--color-text);
+}
+
+.selected-day-empty {
+  @apply py-3 text-sm;
+  color: var(--color-muted);
+}
+
+/* Histórico individual estilo GitHub */
+
+
+.activity-heatmap-list {
+  @apply flex flex-col gap-4;
+}
+
+.activity-heatmap-card {
+  @apply overflow-hidden rounded-2xl border bg-white p-4;
+  border-color: var(--color-border);
+}
+
+.activity-heatmap-heading {
+  @apply flex w-full items-center gap-3 text-left;
+  color: var(--color-muted);
+}
+
+.activity-heatmap-icon {
+  @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl;
+}
+
+.activity-heatmap-info {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+.activity-heatmap-info strong {
+  @apply text-sm font-semibold wrap-break-word;
+  color: var(--color-text);
+}
+
+.activity-heatmap-info small {
+  @apply text-xs;
+  color: var(--color-muted);
+}
+
+.heatmap-scroll {
+  @apply mt-5 overflow-x-auto pb-2;
+  scrollbar-width: thin;
+}
+
+.heatmap-months {
+  display: grid;
+  grid-template-columns: repeat(53, 11px);
+  column-gap: 3px;
+  min-width: max-content;
+  height: 17px;
+}
+
+.heatmap-months span {
+  @apply text-[10px] capitalize;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 11px;
+  grid-template-rows: repeat(7, 11px);
+  gap: 3px;
+  width: max-content;
+}
+
+.heatmap-day {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: #eeeaf3;
+}
+
+.heatmap-day.active {
+  outline: 1px solid rgb(0 0 0 / 5%);
+}
+
+.heatmap-legend {
+  @apply flex items-center justify-end gap-1.5 text-[10px];
+  color: var(--color-muted);
+}
+
+.heatmap-legend-square {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: #eeeaf3;
+}
+
+.heatmap-legend-square.active {
+  outline: 1px solid rgb(0 0 0 / 5%);
+}
