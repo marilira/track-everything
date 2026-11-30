@@ -3,7 +3,6 @@ import { Plus, Activity } from 'lucide-react'
 import useActivities from '../hooks/useActivities'
 import ActivityCard from '../components/ui/ActivityCard'
 import ActivityForm from '../components/ui/ActivityForm'
-import ActivityHistory from '../components/ui/ActivityHistory'
 
 function getToday() {
   const today = new Date()
@@ -20,15 +19,11 @@ export default function Home() {
     addActivity,
     updateActivity,
     deleteActivity,
-    addRecord,
-    updateRecord,
-    deleteRecord,
     toggleTodayRecord,
   } = useActivities()
 
   const [showForm, setShowForm] = useState(false)
   const [editingActivity, setEditingActivity] = useState(null)
-  const [historyActivity, setHistoryActivity] = useState(null)
 
   const today = getToday()
 
@@ -60,10 +55,6 @@ export default function Home() {
   function closeForm() {
     setShowForm(false)
     setEditingActivity(null)
-  }
-
-  function handleRegister(activityId) {
-    addRecord(activityId)
   }
 
   return (
@@ -123,7 +114,7 @@ export default function Home() {
 
         <button
           type="button"
-          className="add-activity-button"
+          className="add-activity-button cursor-pointer"
           onClick={openNewActivity}
         >
           <Plus size={20} />
@@ -159,20 +150,8 @@ export default function Home() {
           onClose={closeForm}
         />
       )}
-
-      {historyActivity && (
-        <ActivityHistory
-          activity={
-            activities.find(
-              (activity) => activity.id === historyActivity.id
-            ) ?? historyActivity
-          }
-          onClose={() => setHistoryActivity(null)}
-          onUpdateRecord={updateRecord}
-          onDeleteRecord={deleteRecord}
-        />
-      )}
     </main>
   )
 }
+
 
