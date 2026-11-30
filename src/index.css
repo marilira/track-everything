@@ -279,3 +279,173 @@ button {
 .navigation-item span {
   @apply text-[11px];
 }
+
+/* Atividades */
+
+.activity-list {
+  @apply flex flex-col gap-3;
+}
+
+.activity-card {
+  @apply relative flex items-center gap-3 rounded-2xl border bg-white p-4;
+  border-color: var(--color-border);
+}
+
+.activity-card-icon {
+  @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl;
+}
+
+.activity-card-info {
+  @apply min-w-0 flex-1;
+}
+
+.activity-card-info h3 {
+  @apply truncate text-sm font-semibold;
+  color: var(--color-text);
+}
+
+.activity-card-info span {
+  @apply mt-1 block text-xs;
+  color: var(--color-muted);
+}
+
+.activity-card-actions {
+  @apply relative;
+}
+
+.icon-button {
+  @apply flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl;
+  color: var(--color-muted);
+}
+
+.icon-button:active {
+  background: var(--color-primary-light);
+}
+
+.add-activity-button {
+  @apply mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-4 text-sm font-semibold transition;
+  color: white;
+  background: var(--color-primary);
+}
+
+.add-activity-button:active,
+.primary-button:active {
+  opacity: 0.85;
+}
+
+/* Menu de opções */
+
+.menu-backdrop {
+  @apply fixed inset-0 z-40 cursor-default;
+}
+
+.activity-menu {
+  @apply absolute right-0 top-10 z-50 w-40 rounded-xl border bg-white p-1 shadow-xl;
+  border-color: var(--color-border);
+}
+
+.activity-menu button {
+  @apply flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-3 text-sm;
+  color: var(--color-text);
+}
+
+.activity-menu button:active {
+  background: #f7f5fa;
+}
+
+.activity-menu .delete-action {
+  color: #c44e5c;
+}
+
+/* Modal */
+
+.modal-overlay {
+  @apply fixed inset-0 z-[100] flex items-end justify-center;
+  background: rgb(25 20 38 / 45%);
+}
+
+.activity-modal {
+  @apply w-full rounded-t-3xl bg-white px-5 pt-6 pb-8;
+  max-width: 480px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
+}
+
+.modal-header {
+  @apply mb-6 flex items-start justify-between gap-3;
+}
+
+.modal-header h2 {
+  @apply mt-2 text-xl font-bold;
+  color: var(--color-text);
+}
+
+.form-label {
+  @apply mb-3 block text-sm font-semibold;
+  color: var(--color-text);
+}
+
+.form-input {
+  @apply mb-6 w-full rounded-xl border px-4 py-4 text-sm outline-none transition;
+  border-color: var(--color-border);
+  color: var(--color-text);
+  background: #fcfbfd;
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(116 84 181 / 10%);
+}
+
+.form-field {
+  @apply mb-6;
+}
+
+.icon-picker {
+  @apply grid grid-cols-5 gap-2;
+}
+
+.icon-option {
+  @apply flex aspect-square cursor-pointer items-center justify-center rounded-xl border;
+  border-color: var(--color-border);
+  color: var(--color-muted);
+  background: white;
+}
+
+.icon-option.selected {
+  border: 2px solid var(--activity-color);
+  color: var(--activity-color);
+  background: var(--color-primary-light);
+}
+
+.color-picker {
+  @apply flex flex-wrap gap-3;
+}
+
+.color-option {
+  @apply h-9 w-9 cursor-pointer rounded-full border-2 border-transparent;
+}
+
+.color-option.selected {
+  @apply border-gray-900 ring-2 ring-offset-2;
+}
+
+.primary-button {
+  @apply flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl py-4 text-sm font-semibold text-white;
+  background: var(--color-primary);
+}
+
+.primary-button:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+
+@media (min-width: 481px) {
+  .modal-overlay {
+    @apply items-center px-4;
+  }
+
+  .activity-modal {
+    @apply rounded-3xl;
+  }
+}
