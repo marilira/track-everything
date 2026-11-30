@@ -3,6 +3,16 @@ import { Plus, Activity } from 'lucide-react'
 import useActivities from '../hooks/useActivities'
 import ActivityCard from '../components/ui/ActivityCard'
 import ActivityForm from '../components/ui/ActivityForm'
+import ActivityHistory from '../components/ui/ActivityHistory'
+
+function getToday() {
+  const today = new Date()
+  const year = today.getFullYear()
+  const month = String(today.getMonth() + 1).padStart(2, '0')
+  const day = String(today.getDate()).padStart(2, '0')
+
+  return `${year}-${month}-${day}`
+}
 
 export default function Home() {
   const {
@@ -10,10 +20,21 @@ export default function Home() {
     addActivity,
     updateActivity,
     deleteActivity,
+    addRecord,
+    updateRecord,
+    deleteRecord,
+    toggleTodayRecord,
   } = useActivities()
 
   const [showForm, setShowForm] = useState(false)
   const [editingActivity, setEditingActivity] = useState(null)
+  const [historyActivity, setHistoryActivity] = useState(null)
+
+  const today = getToday()
+
+  const completedToday = activities.filter((activity) =>
+    activity.records.some((record) => record.date === today)
+  ).length
 
   function openNewActivity() {
     setEditingActivity(null)
@@ -41,6 +62,10 @@ export default function Home() {
     setEditingActivity(null)
   }
 
+  function handleRegister(activityId) {
+    addRecord(activityId)
+  }
+
   return (
     <main className="page-content">
       <header className="page-header">
@@ -64,14 +89,22 @@ export default function Home() {
 
         {activities.length > 0 ? (
           <div className="activity-list">
-            {activities.map((activity) => (
-              <ActivityCard
-                key={activity.id}
-                activity={activity}
-                onEdit={openEditActivity}
-                onDelete={deleteActivity}
-              />
-            ))}
+            {activities.map((activity) => {
+              const alreadyRecordedToday = activity.records.some(
+                (record) => record.date === today
+              )
+
+              return (
+                <ActivityCard
+                  key={activity.id}
+                  activity={activity}
+                  onEdit={openEditActivity}
+                  onDelete={deleteActivity}
+                  onRegister={toggleTodayRecord}
+                  alreadyRecordedToday={alreadyRecordedToday}
+                />
+              )
+            })}
           </div>
         ) : (
           <div className="empty-state">
@@ -106,8 +139,16 @@ export default function Home() {
 
         <div className="summary-card">
           <span>Atividades realizadas</span>
-          <strong>0</strong>
-          <small>Seus registros aparecerão aqui.</small>
+          <strong>{completedToday}</strong>
+          <small>
+            {completedToday === 0
+              ? 'Que tal registrar sua primeira atividade de hoje?'
+              : `${completedToday} ${
+                  completedToday === 1
+                    ? 'atividade concluída'
+                    : 'atividades concluídas'
+                } hoje.`}
+          </small>
         </div>
       </section>
 
@@ -116,6 +157,19 @@ export default function Home() {
           initialData={editingActivity}
           onSave={handleSave}
           onClose={closeForm}
+        />
+      )}
+
+      {historyActivity && (
+        <ActivityHistory
+          activity={
+            activities.find(
+              (activity) => activity.id === historyActivity.id
+            ) ?? historyActivity
+          }
+          onClose={() => setHistoryActivity(null)}
+          onUpdateRecord={updateRecord}
+          onDeleteRecord={deleteRecord}
         />
       )}
     </main>
