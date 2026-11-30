@@ -727,3 +727,109 @@ button {
     border-radius: 22px;
   }
 }
+
+.statistics-section-heading {
+  @apply mb-4;
+}
+
+.calendar-card {
+  @apply rounded-2xl border bg-white p-4;
+  border-color: var(--color-border);
+}
+
+.calendar-header {
+  @apply mb-5 flex items-center justify-between gap-2;
+}
+
+.calendar-header h3 {
+  @apply text-base font-semibold capitalize;
+  color: var(--color-text);
+}
+
+.calendar-navigation {
+  @apply flex items-center gap-1;
+}
+
+.calendar-grid {
+  @apply grid grid-cols-7 gap-y-3 text-center;
+}
+
+.calendar-weekday {
+  @apply text-xs font-medium;
+  color: var(--color-muted);
+}
+
+.calendar-day {
+  @apply relative mx-auto flex h-9 w-9 items-center justify-center rounded-lg text-sm;
+  color: var(--color-text);
+}
+
+.calendar-day.has-records {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.calendar-day.is-today {
+  outline: 1.5px solid var(--color-primary);
+  outline-offset: -1px;
+}
+
+.calendar-day-indicator {
+  @apply absolute bottom-1 h-1 w-1 rounded-full;
+  background: var(--color-primary);
+}
+
+.calendar-legend {
+  @apply mt-5 flex items-center gap-2 text-xs;
+  color: var(--color-muted);
+}
+
+.calendar-legend-dot {
+  @apply h-2.5 w-2.5 rounded-full;
+  background: var(--color-primary);
+}
+
+.frequency-list,
+.statistics-history-list {
+  @apply flex flex-col gap-3;
+}
+
+.frequency-card {
+  @apply flex w-full min-w-0 items-center gap-3 rounded-2xl border bg-white p-3 text-left;
+  border-color: var(--color-border);
+}
+
+.frequency-info {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+.frequency-info strong {
+  @apply text-sm font-semibold wrap-break-word;
+  color: var(--color-text);
+}
+
+.frequency-info span {
+  @apply text-xs;
+  color: var(--color-muted);
+}
+
+.frequency-count {
+  @apply flex shrink-0 flex-col items-end;
+}
+
+.frequency-count strong {
+  @apply text-lg font-bold;
+  color: var(--color-primary);
+}
+
+.frequency-count span {
+  @apply text-xs;
+  color: var(--color-muted);
+}
+
+.statistics-history-item {
+  @apply flex min-h-12 items-center justify-between gap-3 rounded-xl border bg-white px-4 py-3 text-left text-sm font-medium;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}

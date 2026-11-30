@@ -26,7 +26,7 @@ export default function useActivities() {
 
 
     function toggleTodayRecord(activityId) {
-        const today = new Date().toLocaleDateString('en-CA')
+        const today = getToday()
 
         setActivities((current) =>
             current.map((activity) => {
