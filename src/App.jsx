@@ -1,15 +1,23 @@
-import { useState } from 'react'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import BottomNavigation from './components/layout/BottomNavigation'
+import Home from './pages/Home'
+import Statistics from './pages/Statistics'
+import Support from './pages/Support'
 
-import './App.css'
-
-function App() {
-
-
+export default function App() {
   return (
-    <>
-      
-    </>
+    <BrowserRouter>
+      <div className="app-shell">
+        <div className="app-main">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/estatisticas" element={<Statistics />} />
+            <Route path="/apoiar" element={<Support />} />
+          </Routes>
+        </div>
+
+        <BottomNavigation />
+      </div>
+    </BrowserRouter>
   )
 }
-
-export default App
